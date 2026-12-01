@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a33">
+<title>StudyPDF Studio</title>
+<style>
+:root{--navy:#0b2342;--blue:#1769aa;--sky:#eaf4ff;--ink:#17283d;--muted:#62758a;--line:#d8e2ed}
+*{box-sizing:border-box}body{margin:0;background:#071426;color:#eef5ff;font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{max-width:1120px;margin:auto;padding:22px 18px 12px}.brand{display:flex;gap:12px;align-items:center}.logo{background:linear-gradient(135deg,#3b82f6,#22d3ee);color:#06152b;font-weight:900;border-radius:13px;width:46px;height:46px;display:grid;place-items:center;font-size:19px}h1{font-size:23px;margin:0}header p{color:#a9bdd4;margin:7px 0}
+main{max-width:1120px;margin:auto;padding:10px 18px 40px}.layout{display:grid;gap:16px}.card{background:#102541;border:1px solid #294664;border-radius:17px;padding:17px}.card h2{font-size:17px;margin:0 0 4px}.muted{color:#a9bdd4;font-size:13px;margin:0 0 13px}
+label{display:block;font-size:12px;color:#c9d9e9;font-weight:700;margin:12px 0 5px}input,textarea,select{width:100%;background:#071a30;color:#f5f9ff;border:1px solid #385674;border-radius:9px;padding:10px 11px;font:inherit}textarea{min-height:300px;resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid #60a5fa}
+.row{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:750;cursor:pointer;background:linear-gradient(100deg,#3b82f6,#22b8cf);color:#06172b}.btn.alt{background:#203d5d;border:1px solid #456587;color:#edf6ff}.btn:active{transform:scale(.98)}
+.preview-wrap{background:#dce6f0;border-radius:12px;padding:12px;overflow:auto}.paper{background:#fff;color:#17283d;width:100%;max-width:794px;min-height:1123px;margin:auto;padding:65px 66px;box-shadow:0 5px 25px #0003;font-family:Arial,Helvetica,sans-serif}.cover{text-align:center;border-bottom:4px solid #1769aa;padding:75px 12px 38px;margin-bottom:34px}.cover .eyebrow{color:#1769aa;letter-spacing:2px;font-weight:bold;font-size:12px}.cover h1{font-size:31px;color:#0b2342;line-height:1.2;margin:16px 0}.cover p{color:#62758a}.doc-body{font-size:14px;line-height:1.75;white-space:normal;overflow-wrap:anywhere}.doc-body h2{color:#145b95;font-size:19px;border-bottom:1px solid #cfe0ef;padding-bottom:5px;margin:25px 0 9px}.doc-body h3{color:#0b2342;font-size:16px;margin:18px 0 6px}.doc-body p{margin:7px 0 12px}.doc-body ul,.doc-body ol{padding-left:24px}.doc-body li{margin:5px 0}.doc-body blockquote{margin:12px 0;padding:10px 14px;background:#edf6ff;border-left:4px solid #3184c6;color:#244765}.doc-body table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px}.doc-body td,.doc-body th{border:1px solid #cbd9e6;padding:7px;text-align:left}.doc-body th{background:#eaf4ff;color:#123d66}
+.paper-footer{border-top:1px solid #d8e2ed;margin-top:45px;padding-top:10px;color:#8292a3;font-size:10px;display:flex;justify-content:space-between}
+.tips{font-size:12px;color:#aec1d7;margin-top:12px}.pill{display:inline-block;background:#183b60;border:1px solid #355b80;color:#cce5ff;border-radius:20px;padding:4px 9px;font-size:11px;margin:2px}
+@media(min-width:850px){.layout{grid-template-columns:minmax(330px,.85fr) minmax(420px,1.15fr);align-items:start}.sticky{position:sticky;top:12px}}
+@media(max-width:600px){.paper{padding:32px 25px;min-height:900px}.cover{padding-top:48px}.cover h1{font-size:25px}}
+@page{size:A4;margin:0}
+@media print{body{background:white;color:#17283d}.no-print,header{display:none!important}main{padding:0;margin:0;max-width:none}.layout{display:block}.card{display:none!important}.preview-wrap{padding:0;background:white;border-radius:0;overflow:visible}.paper{width:210mm;max-width:none;min-height:297mm;margin:0;padding:18mm 19mm;box-shadow:none;page-break-after:always}.cover{break-after:avoid}.doc-body{font-size:11.5pt}.doc-body h2,.doc-body h3{break-after:avoid}.doc-body p,.doc-body li{orphans:3;widows:3}.paper-footer{margin-top:30mm}}
+</style>
+</head>
+<body>
+<header class="no-print"><div class="brand"><div class="logo">PDF</div><div><h1>StudyPDF Studio</h1><div style="color:#8fc9ff;font-size:11px;letter-spacing:1.6px;font-weight:800">PROFESSIONAL STUDY DOCUMENT MAKER</div></div></div><p>Make clean, A4-style study PDFs with a cover page, formatted answers and print-ready layout.</p></header>
+<main>
+<div class="layout">
+<section class="card no-print">
+<h2>Build your document</h2><p class="muted">Add your content and see the professionally formatted page update instantly.</p>
+<label>Document title</label><input id="title" value="MADHYAMIK STUDY NOTES" placeholder="e.g. HISTORY — CLASS X">
+<label>Subtitle / subject</label><input id="subtitle" value="CLASS X • WBBSE" placeholder="e.g. Geography | Chapter 2">
+<label>Prepared for / school (optional)</label><input id="author" placeholder="e.g. Revision Notes">
+<label>Document content</label>
+<textarea id="content" spellcheck="false">## 1. Introduction
+
+Write your introduction here in simple, clear language.
+
+## 2. Important Questions and Answers
+
+### Q1. What is meant by the term?
+
+Write your answer here. Keep the explanation short, accurate and suitable for the examination.
+
+### Q2. Explain the main features.
+
+1. First important point.
+2. Second important point.
+3. Third important point.
+
+## 3. Quick Revision
+
+> Remember: Add important definitions, dates and keywords here.</textarea>
+<div class="tips">Formatting guide: use <b>## Heading</b>, <b>### Subheading</b>, <b>- bullet point</b>, <b>1. numbered point</b>, and <b>&gt; important note</b>.</div>
+<label>Page style</label><select id="style"><option value="blue">Classic blue (recommended)</option><option value="plain">Minimal black & white</option></select>
+<div class="row" style="margin-top:15px"><button class="btn" id="save">⬇ Save as PDF / Print</button><button class="btn alt" id="sample">Load sample notes</button><button class="btn alt" id="clear">Clear content</button></div>
+<p class="tips">When the print screen opens, choose <b>Save as PDF</b>. For best results select A4 paper and enable background graphics if available.</p>
+</section>
+<section class="sticky">
+<div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin:0 2px 8px;color:#b9cce0;font-size:12px"><b>LIVE DOCUMENT PREVIEW</b><span class="pill">A4 layout</span></div>
+<div class="preview-wrap"><article class="paper" id="paper">
+<div class="cover"><div class="eyebrow">STUDY • LEARN • ACHIEVE</div><h1 id="previewTitle">MADHYAMIK STUDY NOTES</h1><p id="previewSubtitle">CLASS X • WBBSE</p><p id="previewAuthor"></p></div>
+<div class="doc-body" id="previewBody"></div>
+<div class="paper-footer"><span>STUDY NOTES • CLASS X</span><span>Prepared for revision</span></div>
+</article></div>
+</section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function inline(s){return escapeHTML(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');}
+function render(src){
+ const lines=src.replace(/\r/g,'').split('\n');let out='',list=null;
+ const close=()=>{if(list){out+=`</${list}>`;list=null;}};
+ for(const raw of lines){const s=raw.trim();if(!s){close();continue;}
+ let m;
+ if((m=s.match(/^###\s+(.+)/))){close();out+=`<h3>${inline(m[1])}</h3>`;}
+ else if((m=s.match(/^##\s+(.+)/))){close();out+=`<h2>${inline(m[1])}</h2>`;}
+ else if((m=s.match(/^#\s+(.+)/))){close();out+=`<h2>${inline(m[1])}</h2>`;}
+ else if((m=s.match(/^>\s*(.+)/))){close();out+=`<blockquote>${inline(m[1])}</blockquote>`;}
+ else if((m=s.match(/^[-*]\s+(.+)/))){if(list!=='ul'){close();out+='<ul>';list='ul';}out+=`<li>${inline(m[1])}</li>`;}
+ else if((m=s.match(/^\d+[.)]\s+(.+)/))){if(list!=='ol'){close();out+='<ol>';list='ol';}out+=`<li>${inline(m[1])}</li>`;}
+ else{close();out+=`<p>${inline(s)}</p>`;}
+ }close();return out;
+}
+function update(){ $('previewTitle').textContent=$('title').value||'STUDY NOTES';$('previewSubtitle').textContent=$('subtitle').value||'';$('previewAuthor').textContent=$('author').value||'';$('previewBody').innerHTML=render($('content').value);}
+['title','subtitle','author','content'].forEach(id=>$(id).addEventListener('input',update));
+$('style').addEventListener('change',()=>{let plain=$('style').value==='plain';$('paper').style.setProperty('--unused',plain?'#222':'#1769aa');document.querySelectorAll('.doc-body h2').forEach(h=>h.style.color=plain?'#222':'#145b95');document.querySelector('.cover .eyebrow').style.color=plain?'#222':'#1769aa';document.querySelector('.cover h1').style.color=plain?'#111':'#0b2342';});
+$('save').addEventListener('click',()=>{update();window.print();});
+$('sample').addEventListener('click',()=>{$('title').value='GEOGRAPHY — CLASS X';$('subtitle').value='WBBSE • MADHYAMIK REVISION';$('author').value='IMPORTANT QUESTIONS & SHORT ANSWERS';$('content').value=`## 1. What is remote sensing?
+
+Remote sensing is the process of collecting information about an object or area from a distance, without direct physical contact.
+
+## 2. Types of sensors
+
+### Active sensors
+- They send their own energy towards an object.
+- They record the reflected energy.
+
+### Passive sensors
+- They use natural energy, mainly sunlight.
+- They record energy reflected or emitted by objects.
+
+## 3. Important points
+
+1. Remote sensing helps in preparing maps.
+2. It is useful for weather forecasting.
+3. It helps to study forests, rivers and landforms.
+
+> Exam tip: Write the definition first, then explain the points clearly.`;update();});
+$('clear').addEventListener('click',()=>{$('content').value='';update();});
+update();
+</script>
+</body></html>

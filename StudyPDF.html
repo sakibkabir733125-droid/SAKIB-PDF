@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081a33">
+<title>StudyPDF — Free Study PDF Maker</title>
+<style>
+:root{--bg:#071426;--panel:#10233f;--panel2:#142c4e;--line:#294565;--text:#edf4ff;--muted:#a9bad0;--blue:#60a5fa;--cyan:#67e8f9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#15375d 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:25px 18px 16px;max-width:1050px;margin:auto} .brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#3b82f6,#22d3ee);display:grid;place-items:center;font-size:23px;color:#06152b;font-weight:900}
+h1{font-size:25px;margin:0;letter-spacing:-.5px}header p{color:var(--muted);margin:8px 0 0}
+main{max-width:1050px;margin:auto;padding:8px 18px 40px}.tabs{display:flex;gap:8px;overflow:auto;padding:8px 0 15px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 14px;border-radius:12px;white-space:nowrap;font-weight:650;cursor:pointer}.tab.active{background:#1d4777;color:white;border-color:#4d91d5}
+.card{background:linear-gradient(145deg,rgba(18,42,73,.98),rgba(11,29,52,.98));border:1px solid var(--line);border-radius:18px;padding:19px;margin-bottom:15px;box-shadow:0 12px 30px #0002}
+h2{font-size:18px;margin:0 0 5px}.hint{color:var(--muted);font-size:13px;margin:0 0 16px}
+label{display:block;font-size:13px;color:#c5d5e9;font-weight:650;margin:13px 0 6px}input[type=text],textarea,select{width:100%;border:1px solid #355575;border-radius:11px;background:#081a30;color:white;padding:12px;font:inherit;outline:none}textarea{min-height:270px;resize:vertical}input:focus,textarea:focus{border-color:var(--cyan)}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:750;cursor:pointer;background:linear-gradient(100deg,#3b82f6,#22b8cf);color:#06172b}.btn.secondary{background:#203c5d;color:#e8f2ff;border:1px solid #456587}.btn:active{transform:scale(.98)}
+.panel{display:none}.panel.active{display:block}.note{background:#0a2039;border:1px dashed #416486;padding:12px;border-radius:12px;color:#c5d5e9;font-size:13px;margin-top:14px}
+#preview{background:white;color:#172033;border-radius:8px;padding:28px;min-height:180px;white-space:pre-wrap;overflow-wrap:anywhere}#preview h3{margin-top:0}
+.filebox{border:1px dashed #50769b;padding:22px;text-align:center;border-radius:13px;background:#0a2039}input[type=file]{max-width:100%;color:#dbeafe}
+#images{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}#images img{max-width:125px;max-height:125px;object-fit:contain;background:white;border-radius:8px;padding:4px}
+footer{color:#8298b3;text-align:center;font-size:12px;padding:10px}
+@media(min-width:760px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid .card{margin:0}}
+@media print{body{background:white;color:#111}.no-print,header,.tabs,footer{display:none!important}main{padding:0;max-width:none}.card{display:none!important;border:0;box-shadow:none;padding:0;margin:0}.card.printing{display:block!important}.panel{display:none!important}.panel.active{display:block!important}#preview{color:#111;padding:0;min-height:0}textarea,input{display:none!important}.print-title{display:block!important;color:#111}.print-content{white-space:pre-wrap;overflow-wrap:anywhere;color:#111}.print-image{max-width:100%;max-height:95vh;object-fit:contain;display:block;margin:0 auto;page-break-after:always}}
+</style>
+</head>
+<body>
+<header class="no-print">
+ <div class="brand"><div class="logo">PDF</div><div><h1>StudyPDF</h1><div style="color:#8fc9ff;font-size:12px;font-weight:700;letter-spacing:1.5px">FREE STUDY PDF MAKER</div></div></div>
+ <p>Create revision notes, question papers and image PDFs on your phone — no account or subscription required.</p>
+</header>
+<main>
+ <nav class="tabs no-print">
+  <button class="tab active" data-tab="writer">✍️ Text to PDF</button>
+  <button class="tab" data-tab="notes">📚 Study Notes</button>
+  <button class="tab" data-tab="images">🖼️ Images to PDF</button>
+ </nav>
+ <section class="panel active card" id="writer">
+  <h2>Text to PDF</h2><p class="hint">Type or paste your notes, questions, answers or project content.</p>
+  <label for="docTitle">PDF title</label><input id="docTitle" type="text" value="My Study Notes" placeholder="Enter document title">
+  <label for="bodyText">Your content</label><textarea id="bodyText" placeholder="Start writing your study notes here..."></textarea>
+  <div class="actions no-print"><button class="btn" onclick="makeTextPDF()">⬇ Create / Save PDF</button><button class="btn secondary" onclick="document.getElementById('bodyText').value='';">Clear</button></div>
+  <div class="note no-print">Tip: After tapping Create / Save PDF, choose <b>Save as PDF</b> in the print menu. You can repeat this as many times as you like.</div>
+  <div id="textPrint" style="display:none"><h2 class="print-title" id="outTitle"></h2><div class="print-content" id="outText"></div></div>
+ </section>
+ <section class="panel card" id="notes">
+  <h2>Study Notes Builder</h2><p class="hint">Use a simple exam-ready structure, then save it as a PDF.</p>
+  <label>Subject</label><input id="subject" type="text" placeholder="e.g. Geography">
+  <label>Chapter / Topic</label><input id="chapter" type="text" placeholder="e.g. Atmosphere">
+  <label>Important points / answers</label><textarea id="points" placeholder="1. Definition...\n2. Causes...\n3. Effects...\n4. Examples..."></textarea>
+  <div class="actions no-print"><button class="btn" onclick="buildNotes()">Create Study PDF</button></div>
+  <div id="notesPrint" style="display:none"><h2 class="print-title" id="notesTitle"></h2><div class="print-content" id="notesText"></div></div>
+ </section>
+ <section class="panel card" id="images">
+  <h2>Images to PDF</h2><p class="hint">Select worksheet photos, textbook pages or handwritten notes from your device.</p>
+  <div class="filebox no-print"><input id="photoFiles" type="file" accept="image/*" multiple><p class="hint">You can select multiple images.</p></div>
+  <div id="imageThumbs" class="no-print"></div>
+  <div class="actions no-print"><button class="btn" onclick="makeImagePDF()">⬇ Create Image PDF</button><button class="btn secondary" onclick="clearImages()">Clear images</button></div>
+  <div class="note no-print">Images are prepared in your browser. In the print menu, choose <b>Save as PDF</b>.</div>
+  <div id="imagePrint"></div>
+ </section>
+ <footer class="no-print">StudyPDF • Free browser-based tool • Your content stays on your device</footer>
+</main>
+<script>
+const tabs=document.querySelectorAll('.tab'),panels=document.querySelectorAll('.panel');
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));panels.forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));}));
+function printSection(id){document.querySelectorAll('.card').forEach(c=>c.classList.remove('printing'));document.getElementById(id).classList.add('printing');window.print();setTimeout(()=>document.getElementById(id).classList.remove('printing'),500);}
+function makeTextPDF(){let t=document.getElementById('bodyText').value.trim();if(!t){alert('Please enter your notes first.');return;}document.getElementById('outTitle').textContent=document.getElementById('docTitle').value||'My Study Notes';document.getElementById('outText').textContent=t;document.getElementById('textPrint').style.display='block';printSection('writer');}
+function buildNotes(){let s=document.getElementById('subject').value.trim(),c=document.getElementById('chapter').value.trim(),p=document.getElementById('points').value.trim();if(!p){alert('Please add some study points first.');return;}document.getElementById('notesTitle').textContent=(s||'Study')+' — '+(c||'Revision Notes');document.getElementById('notesText').textContent='SUBJECT: '+(s||'—')+'\nCHAPTER / TOPIC: '+(c||'—')+'\n\n'+p;document.getElementById('notesPrint').style.display='block';printSection('notes');}
+let chosen=[];
+document.getElementById('photoFiles').addEventListener('change',e=>{chosen=Array.from(e.target.files||[]);showThumbs();});
+function showThumbs(){let box=document.getElementById('imageThumbs');box.innerHTML='';chosen.forEach(f=>{let u=URL.createObjectURL(f),im=document.createElement('img');im.src=u;box.appendChild(im);});}
+function clearImages(){chosen=[];document.getElementById('photoFiles').value='';document.getElementById('imageThumbs').innerHTML='';document.getElementById('imagePrint').innerHTML='';}
+function makeImagePDF(){if(!chosen.length){alert('Please select at least one image.');return;}let area=document.getElementById('imagePrint');area.innerHTML='';chosen.forEach(f=>{let u=URL.createObjectURL(f),im=document.createElement('img');im.src=u;im.className='print-image';area.appendChild(im);});printSection('images');}
+</script>
+</body></html>
