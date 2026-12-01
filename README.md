@@ -1,2 +1,0 @@
-# SAKIB-PDF
- STUDY PDF
